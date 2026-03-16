@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Patient Profile</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h4>{{patient[1]}}</h4>
+        <p><b>Email:</b> {{patient[2]}}</p>
+        <p><b>Phone:</b> {{patient[3]}}</p>
+        <p><b>Birth date:</b> {{patient[4]}}</p>
+        <p><b>Notes:</b></p>
+        <p>{{patient[5]}}</p>
+    </div>
+</div>
+
+<h3>Session History</h3>
+
+<table class="table">
+    <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Cost</th>
+        <th>Status</th>
+    </tr>
+    
+    {% for s in sessions %}
+    
+    <tr>
+        <td>{{ s[0].strftime("%d %b %Y") }}</td>
+        <td>{{s[1]}}</td>
+        <td>${{s[2]}}</td>
+
+        <td>
+            {% if s[3] == "completed" %}
+            <span class="badge bg-success">
+                Completed
+            </span>
+            
+            {% elif s[3] == "canceled" %}
+            <span class="badge bg-danger">
+                Canceled
+            </span>
+            {% else %}
+            <span class="badge bg-primary">
+                Scheduled
+            </span>
+            {% endif %}
+        </td>
+    </tr>
+    
+    {% endfor %}
+
+</table>
+
+<a href="{{ url_for('register_session') }}" class="btn btn-primary">
+    Register new session
+</a>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Sessions</h2>
+<a href="{{ url_for('register_session') }}" class="btn btn-primary mb-3">
+    Register session
+</a>
+
+<a href="{{ url_for('export_sesiones') }}" class="btn btn-success mb-3">
+    Export CSV
+</a>
+
+<table class="table table-striped table-hover">
+    <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Cost</th>
+        <th>Status</th>
+    </tr>
+    
+    {% for s in sessions %}
+    
+    <tr>
+        <td>{{s[0]}}</td>
+        <td>{{ s[1].strftime("%d %b %Y") }}</td>
+        <td>{{s[2]}}</td>
+        <td>${{s[3]}}</td>
+        <td>
+            {% if s[4] == "completed" %}
+
+            <span class="badge bg-success">
+                Completed
+            </span>
+            {% elif s[4] == "canceled" %}
+            <span class="badge bg-danger">
+                Canceled
+            </span>
+            {% else %}
+            <span class="badge bg-primary">
+                Scheduled
+            </span>
+            
+            {% endif %}
+        </td>
+    </tr>
+    
+    {% endfor %}
+
+</table>
+
+{% endblock %}
