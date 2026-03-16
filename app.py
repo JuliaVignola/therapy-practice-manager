@@ -25,7 +25,7 @@ app.secret_key = "secretkey"
 db = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="VIGNola!1",
+    password="YOUR_PASSWORD",
     database="minipractice"
 )
 
